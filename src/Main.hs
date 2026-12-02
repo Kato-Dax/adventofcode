@@ -20,6 +20,7 @@ import Year2021 qualified
 import Year2022 qualified
 import Year2023 qualified
 import Year2024 qualified
+import Year2026 qualified
 
 data PartName = PartOne | PartTwo | Both
   deriving (Show)
@@ -96,6 +97,7 @@ years =
   , Year2022.year
   , Year2023.year
   , Year2024.year
+  , Year2026.year
   ]
 
 cookie :: String

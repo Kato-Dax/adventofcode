@@ -88,6 +88,9 @@ executable aoc
       Year2024.Day10
       Year2024.Day11
       Year2024.Day12
+      Year2026
+      Year2026.Day1
+      Year2026.Day2
   hs-source-dirs:
       src
   default-extensions:
@@ -100,6 +103,7 @@ executable aoc
       PartialTypeSignatures
       DataKinds
       NoImplicitPrelude
+      BlockArguments
   ghc-options: 
       -Wall
       -Wcompat
