@@ -4,7 +4,7 @@ import MeLude
 import Data.Map qualified as M
 import Data.Pos (Pos (..))
 import Dijkstra qualified
-import Direction
+import Data.Direction
 import Util (safeHead, safeLast, split, trim)
 
 data Valley = Valley

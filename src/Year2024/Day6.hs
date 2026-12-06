@@ -2,7 +2,7 @@ module Year2024.Day6 (partOne, partTwo) where
 
 import MeLude
 import Data.Array.Base as Array
-import Direction (Direction (..), turnRight)
+import Data.Direction (Direction (..), turnRight)
 import Util
 import Data.Pos
 

@@ -9,7 +9,7 @@ import Data.Array.Base qualified as Array
 import Data.Monoid (Sum (Sum), getSum)
 import Data.Pos (Pos (..))
 import Data.Set qualified as Set
-import Direction (Direction (..), allDirections)
+import Data.Direction (Direction (..), allDirections)
 
 type GardenMap = UArray Pos Char
 

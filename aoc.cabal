@@ -18,7 +18,7 @@ executable aoc
       Day
       Dijkstra
       Util
-      Direction
+      Data.Direction
       Data.Pos
       Data.Pos3
       Data.Range

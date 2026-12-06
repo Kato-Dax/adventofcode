@@ -3,7 +3,7 @@ module Year2024.Day10 (partOne, partTwo) where
 import Data.Array.Base qualified as Array
 import Data.Pos (Pos (..))
 import Data.Set qualified as Set
-import Direction (allDirections)
+import Data.Direction (allDirections)
 import MeLude
 import Util
 

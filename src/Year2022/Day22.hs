@@ -3,7 +3,7 @@ module Year2022.Day22 (partOne, partTwo) where
 import MeLude
 import Data.Map qualified as M
 import Util (applyN, maximumByKey, maximumOrZero, minimumByKey, minimumOrZero, readInt, safeLast, safeMaximum, safeMinimum, splitSeq, trim)
-import Direction
+import Data.Direction
 
 data Instruction = TurnLeft | TurnRight | Move Int
   deriving (Show)

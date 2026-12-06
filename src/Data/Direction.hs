@@ -1,4 +1,4 @@
-module Direction (Direction (..), allDirections, directionAxis, turnLeft, turnRight) where
+module Data.Direction (Direction (..), allDirections, directionAxis, turnLeft, turnRight) where
 
 import MeLude
 import GHC.Records (HasField (..))
