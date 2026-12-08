@@ -1,7 +1,6 @@
 module Year2026.Day5 (partOne, partTwo) where
 
 import Control.Monad.State.Strict qualified as State
-import Data.List.Extra (replace)
 import Data.Map qualified as Map
 import Data.Set qualified as Set
 import MeLude
@@ -37,12 +36,17 @@ toOctal 0 = 0
 toOctal n | n < 8 = n
 toOctal n = toOctal (n `div` 8) * 10 + n `rem` 8
 
+replace :: Int -> Int -> Int -> Int
+replace src dst n | src == n = dst
+replace src dst n | n < 10 = n
+replace src dst n = replace src dst (n `div` 10) * 10 + replace src dst (n `mod` 10)
+
 applyInstruction :: Instruction -> Int -> Int
 applyInstruction instr n = case instr of
   Append digit -> n * 10 + digit
   Mul digit -> n * digit
   Div digit -> n `div` digit
-  Replace src dst -> either (error "Replace failed") id $ readInt $ replace (show src) (show dst) $ show n
+  Replace src dst -> replace src dst n
   ToOctal -> toOctal n
   Backspace -> n `div` 10
 
@@ -66,4 +70,3 @@ partOne = fmap (show . solve (Just 3)) . parse
 
 partTwo :: String -> Either String String
 partTwo = fmap (show . solve Nothing) . parse
-
