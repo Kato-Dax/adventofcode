@@ -14,6 +14,7 @@ import Control.Monad as X (
   when,
   zipWithM,
   zipWithM_,
+  join,
   (<=<),
   (=<<),
   (>=>),

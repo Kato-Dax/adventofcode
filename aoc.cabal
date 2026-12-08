@@ -93,6 +93,7 @@ executable aoc
       Year2026.Day2
       Year2026.Day3
       Year2026.Day4
+      Year2026.Day5
   hs-source-dirs:
       src
   default-extensions:
@@ -106,7 +107,8 @@ executable aoc
       DataKinds
       NoImplicitPrelude
       BlockArguments
-  ghc-options: 
+      ViewPatterns
+  ghc-options:
       -Wall
       -Wcompat
       -Widentities
