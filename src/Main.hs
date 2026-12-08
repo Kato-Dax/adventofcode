@@ -152,7 +152,7 @@ runDaysInParallel year part days = do
 loadFromSource :: Year -> DayIndex -> InputSource -> IO String
 loadFromSource year day Stdin = getContents
 loadFromSource year day File = do
-  let directoryPath = "./inputs/" <> show year
+  let directoryPath = "./inputs/" <> show year.name
   let path = directoryPath <> "/" <> show day <> ".txt"
   result <- try (readFile path) :: IO (Either IOError String)
   case result of

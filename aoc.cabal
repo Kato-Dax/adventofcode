@@ -92,6 +92,7 @@ executable aoc
       Year2026.Day1
       Year2026.Day2
       Year2026.Day3
+      Year2026.Day4
   hs-source-dirs:
       src
   default-extensions:
