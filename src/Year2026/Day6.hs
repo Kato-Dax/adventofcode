@@ -2,7 +2,7 @@ module Year2026.Day6 (partOne, partTwo) where
 
 import Data.Map qualified as Map
 import Data.Set qualified as Set
-import Dijkstra qualified
+import Dijkstra2 qualified as Dijkstra
 import MeLude
 import Util (maximumByKey, readInt, split, splitOnce)
 
@@ -25,21 +25,18 @@ normalize = foldl' addConnection mempty
   merge conns Nothing = Just $ Set.fromList conns
   merge conns (Just before) = Just $ Set.union before $ Set.fromList conns
 
-data Graph = Graph {nodes :: (Map Int (Set Int)), edges :: [Int]}
-
-instance Dijkstra.World Graph where
-  type Pos Graph = Int
-  lookupCell node graph | elem node graph.edges = Just $ Dijkstra.Destination 1
-  lookupCell node graph = Just $ Dijkstra.Cell 1
-  adjacentCells node graph = fromMaybe [] $ fmap Set.toList $ Map.lookup node graph.nodes
-
 partOne :: String -> Either String String
 partOne input = do
   nodes <- normalize <$> parse input
   let corners = map fst $ filter (\(n, connections) -> Set.size connections == 2) $ Map.assocs nodes
-  let distanceToEdge node = Dijkstra.findSolutionFrom (Graph nodes corners) node
-  Right $ show $ maximumByKey (fmap Dijkstra.cost <$> distanceToEdge) $ Map.keys nodes
+  let edges node = map (1,) $ fromMaybe [] $ fmap Set.toList $ Map.lookup node nodes
+  let costsFromCorners = map (\corner -> snd $ Dijkstra.findEndNode edges corner (const False)) corners
+  let distanceToEdge node = maybeToEither ("Couldn't find path from node " <> show node <> " to all corners") do
+        minimum <$> traverse (Map.lookup node) costsFromCorners
+  distances <- traverse (\node -> (node,) <$> distanceToEdge node) (Map.keys nodes)
+  Right $ show $ fmap fst $ maximumByKey snd distances
 
 partTwo :: String -> Either String String
-partTwo x = Left "TODO"
+partTwo input = do
+  Left "TODO"
 

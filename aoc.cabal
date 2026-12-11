@@ -17,6 +17,7 @@ executable aoc
       MeLude
       Day
       Dijkstra
+      Dijkstra2
       Util
       Data.Direction
       Data.Pos
