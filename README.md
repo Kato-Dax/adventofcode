@@ -1,3 +1,6 @@
+> [!NOTE]  
+> I moved to [SourceHut](https://sourcehut.org/), my AOC solutions now live here: https://git.sr.ht/~kato-dax/adventofcode
+
 # Advent of Code in Haskell
 My solutions for **AOC 2021**, **AOC 2022** and **AOC 2024** and **AOC 2026**!
 
