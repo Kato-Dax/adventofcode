@@ -1,4 +1,4 @@
-FROM benz0li/ghc-musl:9.6
+FROM benz0li/ghc-musl:9.12
 
 WORKDIR /app
 
